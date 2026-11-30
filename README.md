@@ -10,6 +10,30 @@ I build backend services in Python and web interfaces in TypeScript. The part I 
 **Interfaces**　`TypeScript`　`React`  
 **Engineering interests**　Concurrency · Transaction boundaries · API design
 
+## Code samples
+
+Ten small demos with sample inputs. The Python examples use the standard library. The TypeScript examples run with Node 24.
+
+| | Sample | What it does |
+| --- | --- | --- |
+| 01 | [One read, many callers](#engineering-note--one-read-many-callers) | Shares one in-flight read across concurrent callers. |
+| 02 | [Payout reconciliation](examples/payout_reconcile/) | Compares expected payouts with a processor's CSV export. |
+| 03 | [Stock holds](examples/stock_holds/) | Reserves stock in SQLite and returns the same receipt on retry. |
+| 04 | [Route latency](examples/route_latency/) | Reports p95 and server errors from JSON Lines logs. |
+| 05 | [Conditional JSON feed](examples/cached_feed/) | Revalidates a cached feed with an ETag. |
+| 06 | [Support deadline](examples/support_deadline/) | Counts working minutes across weekends and office holidays. |
+| 07 | [Booking slots](examples/booking_slots/) | Finds available start times around overlapping appointments. |
+| 08 | [Filter links](examples/filter_links/) | Saves search filters in a shareable URL. |
+| 09 | [Search response ordering](examples/search_state/) | Keeps late replies from overwriting a newer search. |
+| 10 | [Split a bill](examples/bill_split/) | Divides a bill in the browser and accounts for every cent. |
+
+Run the checks from the repository root:
+
+```sh
+python -m unittest discover -s checks -v
+node --test checks/portfolio.test.mjs
+```
+
 ## Engineering note · one read, many callers
 
 A hundred callers request the same uncached record. One upstream read should serve them all. If the first caller disconnects, the other ninety-nine should still receive their results.

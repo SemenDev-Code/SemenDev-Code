@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split a bill</title>
+<style>
+  :root { color-scheme: light dark; font: 1rem/1.5 system-ui, sans-serif; }
+  body { max-width: 28rem; margin: 3rem auto; padding: 0 1rem; }
+  h1 { margin-bottom: 0; line-height: 1.2; }
+  form { display: grid; gap: .5rem; margin-top: 1.5rem; }
+  label { font-weight: 600; }
+  input, button { font: inherit; padding: .55rem .7rem; border-radius: .4rem; }
+  input { border: 1px solid GrayText; margin-bottom: .45rem; }
+  button { color: white; background: #20584c; border: 1px solid transparent; }
+  ol { padding-left: 1.7rem; font-variant-numeric: tabular-nums; }
+  li { padding: .2rem 0; }
+</style>
+<main>
+  <h1>Split a bill</h1>
+  <form id="split">
+    <label for="amount">Total in US dollars</label>
+    <input id="amount" name="amount" inputmode="decimal" value="24.50" required>
+    <label for="people">People</label>
+    <input id="people" name="people" type="number" min="1" max="50" step="1" value="3" required>
+    <button>Split bill</button>
+  </form>
+  <p id="status" role="status"></p>
+  <ol id="shares" aria-label="Individual shares"></ol>
+</main>
+<script type="module" src="app.mjs"></script>
