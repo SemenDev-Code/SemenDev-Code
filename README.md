@@ -10,6 +10,13 @@ I build backend services in Python and web interfaces in TypeScript. The part I 
 **Interfaces**　`TypeScript`　`React`  
 **Engineering interests**　Concurrency · Transaction boundaries · API design
 
+## Selected projects
+
+- [Telegram Inbox MCP](https://github.com/SemenDev-Code/telegram-inbox-mcp) — Collects messages from an allowlisted Telegram bot and makes them searchable through a local MCP server.
+- [Webhook Relay](https://github.com/SemenDev-Code/webhook-relay) — Queues events in SQLite, retries transient failures, and records each delivery attempt.
+- [Desk Queue](https://github.com/SemenDev-Code/desk-queue) — A React support desk with shareable filters and case changes that survive a restart.
+- [OpenAPI Contract Check](https://github.com/SemenDev-Code/openapi-contract-check) — Compares API contracts and exits with a failure when an existing client would lose a supported operation or need a new input.
+
 ## Code samples
 
 Ten small demos with sample inputs. The Python examples use the standard library. The TypeScript examples run with Node 24.
